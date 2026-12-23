@@ -104,7 +104,10 @@ const DOPA_BEAT = { bpm: 130, from: 20 };
 
     /* 点数 */
     let points = Math.max(0, parseInt(keep.get('dopagaki-points'), 10) || 0), chain = 0, touched = performance.now();
-    const floor = n => 60 * n * n, levelOf = p => Math.floor(Math.sqrt(p / 60)); // レベルの境目は 60, 240, 540…
+    // 次のレベルまでに要る点は 60, 180, 300, 420 と増え、Lv.5 から先はずっと 540（level は 0 が Lv.1）
+    const FLAT = 4, STEP = 540, BASE = 60 * FLAT * FLAT;
+    const floor = n => n < FLAT ? 60 * n * n : BASE + STEP * (n - FLAT);
+    const levelOf = p => p < BASE ? Math.floor(Math.sqrt(p / 60)) : FLAT + Math.floor((p - BASE) / STEP);
     let level = levelOf(points);
     function show() {
       grade.textContent = `Lv.${level + 1}`; rank.textContent = `${say.ranks[Math.min(level, say.ranks.length - 1)]}`;
