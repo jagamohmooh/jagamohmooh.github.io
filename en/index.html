@@ -23,11 +23,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../style.css">
+<script>try { if (localStorage.getItem('dopagaki')) document.documentElement.classList.add('dopa'); } catch {}</script>
 </head>
 <body class="home">
 <main id="main">
 <canvas id="field" aria-hidden="true"></canvas>
-<header><h1 data-grain="22" aria-label="jagamohmooh">jagamohm<svg class="megane" viewBox="0 0 208 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="13"><circle cx="46" cy="46" r="37"/><rect x="125" y="9" width="74" height="74" rx="7"/><path d="M82 40Q104 22 126 40"/></g></svg>h</h1><nav class="lang" aria-label="Language / 言語"><a href="../en/" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="../" lang="ja" hreflang="ja" aria-label="日本語">JP</a></nav></header>
+<header><h1 data-grain="22" aria-label="jagamohmooh">jagamohm<svg class="megane" viewBox="0 0 208 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="13"><circle cx="46" cy="46" r="37"/><rect x="125" y="9" width="74" height="74" rx="7"/><path d="M82 40Q104 22 126 40"/></g></svg>h</h1><div class="side"><button type="button" class="mode" id="dopagaki" data-top="./" aria-pressed="false" hidden>mode:dopagaki</button><nav class="lang" aria-label="Language / 言語"><a href="../en/" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="../" lang="ja" hreflang="ja" aria-label="日本語">JP</a></nav></div></header>
 <nav class="names" aria-label="Menu">
 <a href="bunsho/" data-grain="32"><span>Writing</span></a>
 <a href="tango/" data-grain="32"><span>Words</span></a>
@@ -39,6 +40,7 @@
 <a href="about/" data-grain="32"><span>About </span><span>this site</span></a>
 </nav>
 </main>
+<script src="../dopagaki.js"></script>
 <script src="../home.js"></script>
 </body>
 </html>

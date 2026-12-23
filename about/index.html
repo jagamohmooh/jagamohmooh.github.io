@@ -23,10 +23,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../style.css">
+<script>try { if (localStorage.getItem('dopagaki')) document.documentElement.classList.add('dopa'); } catch {}</script>
 </head>
 <body class="room">
 <a class="skip" href="#main">本文へ</a>
-<header class="top"><a href="../"><span class="logo" role="img" aria-label="jagamohmooh"><span aria-hidden="true">jagamohm<svg class="megane" viewBox="0 0 208 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="13"><circle cx="46" cy="46" r="37"/><rect x="125" y="9" width="74" height="74" rx="7"/><path d="M82 40Q104 22 126 40"/></g></svg>h</span></span></a><nav class="rooms" aria-label="メニュー"><a href="../bunsho/">文章</a><a href="../tango/">英単語集</a><a href="../kakugen/">格言</a><a href="../links/">リンク集</a><a href="../movie/">動画</a><a href="../bookmeter/">bookmeter</a><a href="../search/">検索</a><a href="../about/" aria-current="page">説明</a></nav><nav class="lang" aria-label="Language / 言語"><a href="../en/about/" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">/</span><a href="../about/" lang="ja" hreflang="ja" aria-label="日本語" aria-current="true">JP</a></nav></header>
+<header class="top"><a href="../"><span class="logo" role="img" aria-label="jagamohmooh"><span aria-hidden="true">jagamohm<svg class="megane" viewBox="0 0 208 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="13"><circle cx="46" cy="46" r="37"/><rect x="125" y="9" width="74" height="74" rx="7"/><path d="M82 40Q104 22 126 40"/></g></svg>h</span></span></a><nav class="rooms" aria-label="メニュー"><a href="../bunsho/">文章</a><a href="../tango/">英単語集</a><a href="../kakugen/">格言</a><a href="../links/">リンク集</a><a href="../movie/">動画</a><a href="../bookmeter/">bookmeter</a><a href="../search/">検索</a><a href="../about/" aria-current="page">説明</a></nav><div class="side"><button type="button" class="mode" id="dopagaki" data-top="../" aria-pressed="false" hidden>ドパガキモード</button><nav class="lang" aria-label="Language / 言語"><a href="../en/about/" lang="en" hreflang="en" aria-label="English">EN</a><span aria-hidden="true">/</span><a href="../about/" lang="ja" hreflang="ja" aria-label="日本語" aria-current="true">JP</a></nav></div></header>
 <main id="main">
 <article><h1>当サイトの説明</h1>
 <div class="body">
@@ -36,12 +37,15 @@
 <h2>ホームについて</h2>
 <p>ホームの文字は、「岐」「阜」とアルファベットの粒でできています。触ると、そこだけ溶けて、冷めるとまた固まります。押し続けると、画面が全部溶けます。</p>
 <p>粒は、となりが固まると自分も固まり、となりと向きをそろえます。それだけで、散らばった粒がもとの字に戻ります。</p>
+<h2>ドパガキモード</h2>
+<p>右上の「ドパガキモード」を押すと、画面の下でナスが走りだし、見ているところの文章が字幕で流れます。曲も流れるので、止めたいときは「音」のボタンを押してください。触ったりスクロールしたりすると点が入ります。もう一度押すか、Escキーでやめられます。点数は、使っている端末にだけ残ります。</p>
 <h2>日本語と英語</h2>
 <p>右上の EN/JP で、同じページの英語版と日本語版を行き来できます。英語版がまだないものは、日本語のまま出ます。</p>
 <h2>アクセスの記録</h2>
-<p>アクセス解析と広告は入れていません。書体を Google Fonts から読み込むので、ページを開くとGoogleのサーバーと通信します。はてなブログから移した記事の画像は、はてなのサーバーから読み込みます。動画のページのサムネイルはYouTubeから読み込み、再生ボタンを押すとYouTubeのプレーヤーが開きます。</p>
+<p>アクセス解析と広告は入れていません。書体を Google Fonts から読み込むので、ページを開くとGoogleのサーバーと通信します。はてなブログから移した記事の画像は、はてなのサーバーから読み込みます。動画のページのサムネイルはYouTubeから読み込み、再生ボタンを押すとYouTubeのプレーヤーが開きます。ドパガキモードの間は、SoundCloudのプレーヤーを読み込んで曲を流します。</p>
 </div></article>
 </main>
 <footer class="end"><a class="cmd" href="../">ホームに戻る</a></footer>
+<script src="../dopagaki.js"></script>
 </body>
 </html>
