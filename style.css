@@ -110,6 +110,9 @@ section h2 span:not([lang]) { color: var(--soft); margin-left: .6em; }
 .body pre { overflow-x: auto; padding: 1em; border: 1px solid var(--line); line-height: 1.6; }
 .body code { font-family: var(--mono); font-size: .92em; }
 .body img { display: block; }
+/* リンク用バナー。倍の細かさで書き出してあるので、200×40に縮めて出す。動きを減らす設定の人には、止まった絵を出す */
+.body img[src*="/banner-200x40"] { width: 200px; }
+@media (prefers-reduced-motion: reduce) { .body img[src*="/banner-200x40"] { content: url("images/banner-200x40@2x.png"); } }
 .body figure { margin: 2em 0; }
 .body figcaption { margin-top: .6em; font-size: 15px; line-height: 1.6; }
 .body .aki { height: calc(var(--n) * 1.5em); margin-top: 0; }
