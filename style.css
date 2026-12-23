@@ -42,14 +42,13 @@ button, summary { cursor: pointer; }
 .home header, .names { position: relative; }
 .home header { display: flex; align-items: flex-start; justify-content: space-between; }
 .home h1 { width: fit-content; font: 500 min(clamp(40px, 10vh, 100px), 11.2vw)/1.2 var(--mono); white-space: nowrap; }
-.names { flex: 1; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-content: space-evenly; font: 700 min(12.3vw, (100vh - 170px) / 4.5)/1.08 var(--kaku); pointer-events: none; }
+.names { flex: 1; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-content: space-evenly; font: 700 min(9.2vw, (100vh - 170px) / 4.5)/1.08 var(--kaku); pointer-events: none; }
 .names a { pointer-events: auto; width: fit-content; text-decoration: none; white-space: pre; }
-.names a:nth-child(n + 7) { grid-column: 1 / -1; }
-.names:lang(en) { font-size: min(10.4vw, (100vh - 170px) / 4.5); }
+.names:lang(en) { font-size: min(8vw, (100vh - 170px) / 4.5); }
 .names span { display: inline-block; }
 @media (max-aspect-ratio: 4/5) {
-  .names, .names:lang(en) { grid-template-columns: 1fr; font-size: min(17.4vw, (100vh - 150px) / 9); }
-  .names a:nth-child(n) { grid-column: 1; justify-self: start; }
+  .names, .names:lang(en) { grid-template-columns: 1fr; font-size: min(17.4vw, (100vh - 150px) / 10.2); }
+  .names a { justify-self: start; }
   .names a:nth-child(even) { justify-self: end; }
   .names a:last-child span { display: block; width: fit-content; }
 }
@@ -149,6 +148,14 @@ section h2 span:not([lang]) { color: var(--soft); margin-left: .6em; }
 .tools button:hover { background: var(--hot); }
 .tools button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .count { margin-top: 18px; font: 400 14px/1.6 var(--mono); color: var(--soft); }
+.lede { margin-top: 20px; }
+.lede + .tools { margin-top: 24px; }
+
+/* 検索 */
+.result { margin-top: clamp(32px, 5vw, 48px); min-height: 60vh; }
+.result p { font: 500 clamp(38px, 8.6vw, 72px)/1.2 var(--mono); }
+.result img { display: block; width: min(100%, 460px); margin-top: 16px; }
+
 details { border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
 summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 1em; gap: 0 20px; align-items: baseline; padding: 12px 8px; margin-inline: -8px; list-style: none; }
 summary::-webkit-details-marker { display: none; }
