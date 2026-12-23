@@ -4,8 +4,9 @@
 //   触ったりスクロールしたりすると点が入り、レベルが上がる。Esc でやめる。
 // 流れる曲。SoundCloudの公式の埋め込みプレーヤーで鳴らす。変えるときは、曲のページのURLを書き換える。
 const DOPA_SONG = 'https://soundcloud.com/bellyjay-764894940/montagem-hikari';
-// 曲のテンポと、最初の拍の位置（ミリ秒）。カーソルの文字は、これに合わせて跳ねる。曲を変えたら、ここも直す。
-const DOPA_BEAT = { bpm: 130, from: 20 };
+// 曲のテンポと、最初の拍の位置（ミリ秒）。カーソルの文字と画面の点滅は、これに合わせる。曲を変えたら、ここも直す。
+// flash は点滅の長さ（1拍のうちの割合）。0 にすると点滅しない。
+const DOPA_BEAT = { bpm: 130, from: 20, flash: .24 };
 {
   const root = document.documentElement, ja = root.lang === 'ja', button = document.getElementById('dopagaki');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -190,14 +191,16 @@ const DOPA_BEAT = { bpm: 130, from: 20 };
     let picked = null, quote = '', spot = null, queue = [], rounds = 0, talk, wait, pen, finger = false;
     const told = {}, tail = room => { told[room] = ((told[room] ?? -1) + 1) % say.tails[room].length; return { text: say.tails[room][told[room]], tail: true }; };
     const remark = room => { if (say.tails[room].length) queue.push(tail(room)); };
+    // 速い点滅は発作のもとになるので、画面が大きく変わるのは、点滅と背景の色を合わせて1秒に3回まで。この間（ミリ秒）は縮めない
+    const REST = 340;
     // 背景の色はパッと変える。激しく点滅しないように、間は 0.4 秒より詰めない
-    let painted = 0, brush;
+    let painted = 0, brush, shook = -1e9; // shook は、最後に点滅したか背景の色が変わったとき
     function paint(room) {
       clearTimeout(brush);
       if (root.dataset.dopa === room) return;
-      const rest = 400 - (performance.now() - painted);
-      if (painted && rest > 0) { brush = later(() => paint(room), rest); return; }
-      root.dataset.dopa = room; painted = performance.now();
+      const t = performance.now(), rest = Math.max(painted ? 400 - (t - painted) : 0, REST - (t - shook));
+      if (rest > 0) { brush = later(() => paint(room), rest); return; }
+      root.dataset.dopa = room; painted = shook = t;
     }
     const point = () => spot?.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
     function plan() {
@@ -241,8 +244,17 @@ const DOPA_BEAT = { bpm: 130, from: 20 };
     // ホームの文字は粒なので、1文字ずつ順に跳ねる高さを渡す（theme/home.js）
     window.dopaBeat = e => { const b = beat(); if (b === null) return null; const em = parseFloat(getComputedStyle(e).fontSize); return left => -em * .2 * hop(b - Math.floor(left / em) * .14); };
     const still = () => { if (moved) moved.style.translate = moved.style.scale = moved.style.rotate = ''; moved = null; };
+    // 画面の点滅。拍の頭で、画面全体の色を一瞬だけ反転する。曲が止まっていても同じ速さで続ける。動画を見ている間は休む
+    const flash = el('div', 'dopa-flash'); flash.hidden = true; flash.setAttribute('aria-hidden', 'true'); body.append(flash);
+    let nthBeat = null, shine = false;
+    function blink() {
+      const t = performance.now(), b = beat() ?? t / 60000 * DOPA_BEAT.bpm, n = Math.floor(b);
+      if (n !== nthBeat) { nthBeat = n; shine = b - n < .15 && t - shook >= REST && !document.querySelector('main iframe'); if (shine) shook = t; }
+      const off = !(shine && b - n < DOPA_BEAT.flash);
+      if (flash.hidden !== off) flash.hidden = off;
+    }
     function dance() {
-      raf = requestAnimationFrame(dance);
+      raf = requestAnimationFrame(dance); blink();
       const e = picked || (touchOnly ? spot : null), b = beat();
       if (e !== moved || b === null) still();
       if (!e || b === null || e.dataset.grain) return;
@@ -269,7 +281,7 @@ const DOPA_BEAT = { bpm: 130, from: 20 };
     if (!calm && home) later(melt, 1500);
     return () => {
       off.abort(); timers.forEach(clearTimeout); cancelAnimationFrame(raf); still(); delete window.dopaBeat; audio?.close();
-      document.querySelectorAll('.dopa-panel, .dopa-card, .dopa-pop, .dopa-up, .dopa-bit').forEach(e => e.remove());
+      document.querySelectorAll('.dopa-panel, .dopa-flash, .dopa-card, .dopa-pop, .dopa-up, .dopa-bit').forEach(e => e.remove());
       root.classList.remove('dopa'); delete root.dataset.dopa; spot?.classList.remove('dopa-on');
       if (home) { if (touchOnly) spot?.dispatchEvent(new PointerEvent('pointerleave')); document.querySelector('.home main').dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); }
     };

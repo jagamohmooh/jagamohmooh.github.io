@@ -60,6 +60,8 @@
 .dopa-words { flex: 1; min-height: 0; display: grid; place-content: center; padding: 0 12px; text-align: center; font: 700 clamp(32px, min(9.4vw, 11vh), 92px)/1.2 var(--kaku); color: var(--ink); white-space: nowrap; user-select: none; -webkit-user-select: none; }
 .dopa-tail { color: #d92a18; }
 .dopa-words:lang(en) { font-size: clamp(30px, min(8.4vw, 10vh), 84px); }
+/* 点滅（色の反転）。長さは theme/dopagaki.js の DOPA_BEAT の flash */
+.dopa-flash { position: fixed; inset: 0; z-index: 8; pointer-events: none; background: #fff; mix-blend-mode: difference; }
 .dopa-pop, .dopa-bit, .dopa-up { position: fixed; z-index: 7; pointer-events: none; font-family: var(--kaku); font-weight: 700; }
 .dopa-pop { font-size: 26px; line-height: 1; color: #d92a18; -webkit-text-stroke: 5px #fff; paint-order: stroke fill; }
 .dopa-bit { top: 0; line-height: 1; }
@@ -73,4 +75,4 @@
 @media (max-width: 600px) { .dopa-rank { display: none; } .dopa-bar { gap: 4px 8px; padding: 0 8px; font-size: 13px; } .dopa-bar button { padding: 0 8px; } }
 @media (max-width: 440px) { .dopa-score small { display: none; } .dopa-combo { min-width: 0; font-size: 16px; } }
 @media (max-width: 360px) { .dopa-combo { visibility: hidden; width: 0; } .dopa-bar { font-size: 12px; } .dopa-bar button { padding: 0 6px; } .dopa-score { font-size: 15px; } }
-@media print { .dopa-panel, .dopa-card, .mode { display: none; } }
+@media print { .dopa-panel, .dopa-flash, .dopa-card, .mode { display: none; } }
