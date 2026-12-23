@@ -37,6 +37,14 @@
 .dopa[data-dopa=search] { --sky: #d5f07c; }
 .dopa[data-dopa=about] { --sky: #ffd58c; }
 .dopa body { background: var(--sky); padding-bottom: var(--dopa); }
+/* 背景の模様。いまの背景の色に、白を重ねる。大きさを変えるときは、theme/dopagaki.js の CLOTHS の数も合わせる */
+.dopa-back { position: fixed; inset: 0 0 var(--dopa); z-index: -1; overflow: hidden; pointer-events: none; --w: rgb(255 255 255 / .5); }
+.dopa-back i { position: absolute; inset: -20vmax; transform-origin: 50% 50%; will-change: transform; }
+.dopa-back .ray { background: repeating-conic-gradient(var(--w) 0 7.5deg, transparent 0 15deg); }
+.dopa-back .stripe { background: repeating-linear-gradient(-45deg, var(--w) 0 45px, transparent 0 90px); }
+.dopa-back .ring { background: repeating-radial-gradient(circle, var(--w) 0 48px, transparent 0 96px); }
+.dopa-back .check { background: repeating-conic-gradient(var(--w) 0 25%, transparent 0 50%) 0 0 / 160px 160px; }
+.dopa-back .dot { background: radial-gradient(circle, var(--w) 25px, transparent 26px) 0 0 / 104px 104px, radial-gradient(circle, var(--w) 25px, transparent 26px) 52px 52px / 104px 104px; }
 .dopa-on { background: #fff; box-shadow: 0 0 0 8px #fff; } /* 字幕がいま読んでいるところ */
 .dopa .room h1 { width: fit-content; font-weight: 700; animation: dopa-sway .9s ease-in-out infinite alternate; }
 @keyframes dopa-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg) scale(1.05); } }
@@ -73,4 +81,4 @@
 @media (max-width: 600px) { .dopa-rank { display: none; } .dopa-bar { gap: 4px 8px; padding: 0 8px; font-size: 13px; } .dopa-bar button { padding: 0 8px; } }
 @media (max-width: 440px) { .dopa-score small { display: none; } .dopa-combo { min-width: 0; font-size: 16px; } }
 @media (max-width: 360px) { .dopa-combo { visibility: hidden; width: 0; } .dopa-bar { font-size: 12px; } .dopa-bar button { padding: 0 6px; } .dopa-score { font-size: 15px; } }
-@media print { .dopa-panel, .dopa-card, .mode { display: none; } }
+@media print { .dopa-panel, .dopa-back, .dopa-card, .mode { display: none; } }

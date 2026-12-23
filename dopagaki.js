@@ -4,7 +4,7 @@
 //   触ったりスクロールしたりすると点が入り、レベルが上がる。Esc でやめる。
 // 流れる曲。SoundCloudの公式の埋め込みプレーヤーで鳴らす。変えるときは、曲のページのURLを書き換える。
 const DOPA_SONG = 'https://soundcloud.com/bellyjay-764894940/montagem-hikari';
-// 曲のテンポと、最初の拍の位置（ミリ秒）。カーソルの文字は、これに合わせて跳ねる。曲を変えたら、ここも直す。
+// 曲のテンポと、最初の拍の位置（ミリ秒）。カーソルの文字と背景の模様は、これに合わせて動く。曲を変えたら、ここも直す。
 const DOPA_BEAT = { bpm: 130, from: 20 };
 {
   const root = document.documentElement, ja = root.lang === 'ja', button = document.getElementById('dopagaki');
@@ -241,8 +241,17 @@ const DOPA_BEAT = { bpm: 130, from: 20 };
     // ホームの文字は粒なので、1文字ずつ順に跳ねる高さを渡す（theme/home.js）
     window.dopaBeat = e => { const b = beat(); if (b === null) return null; const em = parseFloat(getComputedStyle(e).fontSize); return left => -em * .2 * hop(b - Math.floor(left / em) * .14); };
     const still = () => { if (moved) moved.style.translate = moved.style.scale = moved.style.rotate = ''; moved = null; };
+    // 背景の模様。拍ごとに少しずつ動き、8拍ごとに次の模様に変わる。曲が止まっていても同じ速さで続ける。模様の形は theme/dopagaki.css
+    // 動かすのは模様1つ分まで。そこで頭に戻しても、つながって見える
+    const CLOTHS = { ray: s => `rotate(${s * 3.75 % 15}deg)`, stripe: s => `translateX(${s * 31.82 % 127.28}px)`, ring: (s, f) => `scale(${1 + .08 * (1 - f) ** 3})`, check: s => `translateX(${s * 40 % 160}px)`, dot: s => `translateY(${-s * 26 % 104}px)` };
+    const back = el('div', 'dopa-back'), cloth = el('i', 'ray'); back.append(cloth); back.setAttribute('aria-hidden', 'true'); body.append(back);
+    function weave() {
+      const b = Math.max(0, beat() ?? performance.now() / 60000 * DOPA_BEAT.bpm), n = Math.floor(b), f = b - n, names = Object.keys(CLOTHS), kind = names[Math.floor(n / 8) % names.length];
+      if (cloth.className !== kind) cloth.className = kind;
+      cloth.style.transform = CLOTHS[kind](n + 1 - (1 - f) ** 3, f);
+    }
     function dance() {
-      raf = requestAnimationFrame(dance);
+      raf = requestAnimationFrame(dance); weave();
       const e = picked || (touchOnly ? spot : null), b = beat();
       if (e !== moved || b === null) still();
       if (!e || b === null || e.dataset.grain) return;
@@ -269,7 +278,7 @@ const DOPA_BEAT = { bpm: 130, from: 20 };
     if (!calm && home) later(melt, 1500);
     return () => {
       off.abort(); timers.forEach(clearTimeout); cancelAnimationFrame(raf); still(); delete window.dopaBeat; audio?.close();
-      document.querySelectorAll('.dopa-panel, .dopa-card, .dopa-pop, .dopa-up, .dopa-bit').forEach(e => e.remove());
+      document.querySelectorAll('.dopa-panel, .dopa-back, .dopa-card, .dopa-pop, .dopa-up, .dopa-bit').forEach(e => e.remove());
       root.classList.remove('dopa'); delete root.dataset.dopa; spot?.classList.remove('dopa-on');
       if (home) { if (touchOnly) spot?.dispatchEvent(new PointerEvent('pointerleave')); document.querySelector('.home main').dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); }
     };
