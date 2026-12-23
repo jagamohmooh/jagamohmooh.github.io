@@ -3,7 +3,6 @@
 //   触ると、触れたところだけ熱くなって溶け、冷めるとまた固まる。押し続けると、熱が広がって全体が溶ける。
 //   粒は、隣が固まっていると固まり、隣と向きをそろえようとする。決めているのは隣どうしの規則と温度だけ。
 const MATTER = [...'岐阜ab岐阜cd岐阜ef岐阜gh岐阜ij岐阜kl岐阜mn岐阜op岐阜qr岐阜st岐阜uv岐阜wx岐阜yz'];
-const DOPA = [...'dopagaki']; // ドパガキモードの間は、岐阜を出さずにこの粒を使う
 
 // 粒を描く前に、ふつうの文字が一瞬見えるのを防ぐ。書体の読み込みが遅いときは、文字のほうを見せて待つ。
 const veil = on => document.documentElement.classList.toggle('condensing', on);
@@ -61,11 +60,11 @@ document.fonts.ready.then(() => {
     cv.width = W * dpr; cv.height = H * dpr;
 
     P = [];
-    const chars = new Map(), matter = document.documentElement.classList.contains('dopa') ? DOPA : MATTER;
+    const chars = new Map();
     for (const el of parts) {
       const from = P.length, sites = shape(el);
       sites.forEach((s, i) => {
-        const ch = matter[i % matter.length];
+        const ch = MATTER[i % MATTER.length];
         if (!chars.has(ch)) chars.set(ch, chars.size);
         s.near = s.near.map(n => n + from); s.ch = chars.get(ch); s.th = rnd() * 6.283; s.on = true; s.b = 1; s.px = s.x; s.py = s.y; s.vx = s.vy = s.heat = 0;
         P.push(s);
@@ -176,6 +175,5 @@ document.fonts.ready.then(() => {
       setup(); draw();
     }, 150);
   });
-  addEventListener('dopagaki', () => { setup(); draw(); wake(); });
   addEventListener('pageshow', e => { if (e.persisted) { hot = press = null; wake(); } });
 });
