@@ -52,7 +52,7 @@
 .dopa .list a:hover, .dopa summary:hover { transform: scale(1.03) rotate(-.4deg); }
 .dopa .home main { min-height: 62vh; }
 .dopa .names { font-size: min(9.2vw, (62vh - 150px) / 4.5); }
-.dopa .names:lang(en) { font-size: min(8vw, (62vh - 150px) / 4.5); }
+.dopa .names:lang(en) { font-size: min(7.6vw, (62vh - 150px) / 4.5); }
 .dopa-panel { position: fixed; inset: auto 0 0; height: var(--dopa); z-index: 5; display: flex; flex-direction: column; overflow: hidden; background: #fff; border-top: 3px solid var(--ink); }
 .dopa-gauge { height: 6px; flex: none; background: #d92a18; transform-origin: 0 0; transition: scale .3s; }
 .dopa-bar { flex: none; display: flex; align-items: center; gap: 4px 12px; min-height: 44px; padding: 0 12px; background: var(--ink); color: #fff; font: 500 14px/1.2 var(--mono); white-space: nowrap; }

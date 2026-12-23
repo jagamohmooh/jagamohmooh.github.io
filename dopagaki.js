@@ -33,7 +33,7 @@ const DOPA_BEAT = { bpm: 130, from: 20 };
       home: ['where toooo?', 'sooo many letters', 'can’t choose', 'see it all'],
       bunsho: ['writing is sooo long', 'three lines, please', 'won’t finish this', 'there’s more?', 'bored already'],
       tango: ['sooo many words', 'forgot it already', 'plain English, pls'],
-      kakugen: ['sayings are short'],
+      kakugen: ['aphorisms are short'],
       links: ['links go outside', 'not coming back', 'gonna press it'],
       movie: ['watch it at 2x', 'the thumbnail’s enough', 'won’t finish it', 'was reading the comments'],
       bookmeter: ['never read a book'],
