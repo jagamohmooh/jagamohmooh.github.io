@@ -88,6 +88,7 @@ section h2 { font: 500 15px/1.6 var(--mono); margin-bottom: 8px; }
 .list .r { display: grid; grid-template-columns: 8.4em minmax(0, 1fr) auto; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .list .sub { grid-column: 2; color: var(--soft); font-size: 15px; line-height: 1.7; }
 .list.wide .sub { grid-column: 1; }
+.list img { grid-column: 1; margin: 8px 0 6px; }
 .room h1 + .list { margin-top: clamp(28px, 5vw, 48px); }
 .list.wide time:empty { display: none; }
 .account { margin-top: 18px; }
