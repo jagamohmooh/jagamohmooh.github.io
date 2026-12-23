@@ -3,6 +3,7 @@
 //   触ると、触れたところだけ熱くなって溶け、冷めるとまた固まる。押し続けると、熱が広がって全体が溶ける。
 //   粒は、隣が固まっていると固まり、隣と向きをそろえようとする。決めているのは隣どうしの規則と温度だけ。
 const MATTER = [...'岐阜ab岐阜cd岐阜ef岐阜gh岐阜ij岐阜kl岐阜mn岐阜op岐阜qr岐阜st岐阜uv岐阜wx岐阜yz'];
+const USUAL = [...MATTER]; // ドパガキモード用
 
 // 粒を描く前に、ふつうの文字が一瞬見えるのを防ぐ。書体の読み込みが遅いときは、文字のほうを見せて待つ。
 const veil = on => document.documentElement.classList.toggle('condensing', on);
@@ -60,6 +61,7 @@ document.fonts.ready.then(() => {
     cv.width = W * dpr; cv.height = H * dpr;
 
     P = [];
+    MATTER.splice(0, MATTER.length, ...(document.documentElement.classList.contains('dopa') ? 'dopagaki' : USUAL)); // ドパガキモード用
     const chars = new Map();
     for (const el of parts) {
       const from = P.length, sites = shape(el);
@@ -122,9 +124,11 @@ document.fonts.ready.then(() => {
 
   function draw() {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    const jump = hot && window.dopaBeat?.(hot); // ドパガキモード用
     for (const p of P) {
       const s = (gas(p) + (solid(p) - gas(p)) * p.b) * (hot === p.el ? 1.22 : 1), cos = Math.cos(p.th) * s * dpr, sin = Math.sin(p.th) * s * dpr;
       ctx.globalAlpha = hot && hot !== p.el ? .28 : .55 + .45 * p.b;
+      if (jump && hot === p.el) { ctx.setTransform(cos, sin, -sin, cos, p.px * dpr, (p.py + jump(p.gx * p.a)) * dpr); ctx.drawImage(atlas, p.ch % 32 * 32, (p.ch / 32 | 0) * 32, 32, 32, -.5, -.5, 1, 1); continue; } // ドパガキモード用
       ctx.setTransform(cos, sin, -sin, cos, p.px * dpr, p.py * dpr);
       ctx.drawImage(atlas, p.ch % 32 * 32, (p.ch / 32 | 0) * 32, 32, 32, -.5, -.5, 1, 1);
     }
@@ -140,6 +144,7 @@ document.fonts.ready.then(() => {
     draw();
     // 静まったら計算を止める。触れば、また動きだす。
     rest = !loose && !press ? rest + 1 : 0;
+    if (hot && window.dopaBeat?.(hot)) rest = 0; // ドパガキモード用
     if (rest > 240) { running = false; return; }
     requestAnimationFrame(loop);
   }
@@ -175,5 +180,6 @@ document.fonts.ready.then(() => {
       setup(); draw();
     }, 150);
   });
+  addEventListener('dopagaki', () => { setup(); draw(); wake(); }); // ドパガキモード用
   addEventListener('pageshow', e => { if (e.persisted) { hot = press = null; wake(); } });
 });

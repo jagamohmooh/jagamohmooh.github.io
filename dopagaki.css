@@ -1,0 +1,76 @@
+/* ドパガキモードの見た目。設定.json の「ドパガキモードを公開」が true のときだけ、公開版にも入る（手元のプレビューではいつも入る） */
+
+/* 切り替えボタンと、その分の場所 */
+.side { display: flex; align-items: center; gap: 0 14px; }
+.side .lang { margin: 0; }
+.home .side { flex-direction: column-reverse; align-items: flex-end; margin-right: -10px; }
+.top .side { margin-right: -10px; }
+.mode { min-height: 32px; padding: 0 10px; border: 1px solid; background: transparent; font: 400 13px/1 var(--mono); white-space: nowrap; position: relative; }
+.home .mode { margin-right: 10px; }
+.mode::after { content: ""; position: absolute; inset: -6px 0; }
+.mode:hover { background: var(--hot); }
+.mode[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.home h1 { flex: none; }
+@media (max-aspect-ratio: 4/5) { .names, .names:lang(en) { font-size: min(17.4vw, (100vh - 190px) / 10.2); } }
+@media (max-width: 1040px) {
+  .top .side { margin-left: auto; }
+  .rooms { order: 1; width: 100%; margin: 0 -8px; }
+  .rooms a { padding-inline: 8px; font-size: 14px; }
+}
+@media (max-width: 600px) {
+  /* タイトルの幅を削らないように、ボタンはタイトルの下に浮かせて、その分だけ下を空ける */
+  .home header { padding-bottom: 40px; }
+  .home .side { position: relative; }
+  .home .mode { position: absolute; top: max(46px, 13.5vw + 4px); right: 0; }
+}
+@media (max-width: 385px) { .home h1 { font-size: 10vw; } }
+
+/* モードの間（theme/dopagaki.js）。背景は、選んでいるもののページの色にパッと変わる */
+.dopa { --bg: #fff; --soft: #2f37b4; --line: rgb(20 32 216 / .35); --hot: #fff; --dopa: clamp(210px, 38vh, 380px); scroll-padding-bottom: var(--dopa); }
+.dopa { --sky: #ffe94a; }
+.dopa[data-dopa=bunsho] { --sky: #ffe94a; }
+.dopa[data-dopa=tango] { --sky: #a6efcf; }
+.dopa[data-dopa=kakugen] { --sky: #ffc6de; }
+.dopa[data-dopa=links] { --sky: #b3e2ff; }
+.dopa[data-dopa=movie] { --sky: #ffb8a1; }
+.dopa[data-dopa=bookmeter] { --sky: #d9caff; }
+.dopa[data-dopa=search] { --sky: #d5f07c; }
+.dopa[data-dopa=about] { --sky: #ffd58c; }
+.dopa body { background: var(--sky); padding-bottom: var(--dopa); }
+.dopa-on { background: #fff; box-shadow: 0 0 0 8px #fff; } /* 字幕がいま読んでいるところ */
+.dopa .room h1 { width: fit-content; font-weight: 700; animation: dopa-sway .9s ease-in-out infinite alternate; }
+@keyframes dopa-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg) scale(1.05); } }
+.dopa .list a, .dopa summary { transition: transform .15s; }
+.dopa .list a:hover, .dopa summary:hover { transform: scale(1.03) rotate(-.4deg); }
+.dopa .home main { min-height: 62vh; }
+.dopa .names { font-size: min(9.2vw, (62vh - 150px) / 4.5); }
+.dopa .names:lang(en) { font-size: min(8vw, (62vh - 150px) / 4.5); }
+.dopa-panel { position: fixed; inset: auto 0 0; height: var(--dopa); z-index: 5; display: flex; flex-direction: column; overflow: hidden; background: #fff; border-top: 3px solid var(--ink); }
+.dopa-gauge { height: 6px; flex: none; background: #d92a18; transform-origin: 0 0; transition: scale .3s; }
+.dopa-bar { flex: none; display: flex; align-items: center; gap: 4px 12px; min-height: 44px; padding: 0 12px; background: var(--ink); color: #fff; font: 500 14px/1.2 var(--mono); white-space: nowrap; }
+.dopa-lv { flex: none; padding: 5px 8px; background: #fff; color: var(--blue); font-weight: 500; }
+.dopa-rank { overflow: hidden; text-overflow: ellipsis; }
+.dopa-score { font-size: 17px; }
+.dopa-score small { font-size: .82em; }
+.dopa-up small { display: block; font-size: .5em; -webkit-text-stroke-width: 7px; }
+.dopa-combo { margin-right: auto; color: #ffe94a; font-size: 18px; min-width: 2.2em; }
+.dopa-bar button { flex: none; min-height: 32px; padding: 0 10px; border: 1px solid #fff; background: transparent; font: inherit; }
+.dopa-bar button:first-of-type { background: #ffe94a; color: var(--blue); border-color: #ffe94a; }
+.dopa-song { flex: none; display: block; width: 100%; height: 20px; border: 0; background: #f2f2f2; }
+.dopa-words { flex: 1; min-height: 0; display: grid; place-content: center; padding: 0 12px; text-align: center; font: 700 clamp(32px, min(9.4vw, 11vh), 92px)/1.2 var(--kaku); color: var(--ink); white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.dopa-tail { color: #d92a18; }
+.dopa-words:lang(en) { font-size: clamp(30px, min(8.4vw, 10vh), 84px); }
+.dopa-pop, .dopa-bit, .dopa-up { position: fixed; z-index: 7; pointer-events: none; font-family: var(--kaku); font-weight: 700; }
+.dopa-pop { font-size: 26px; line-height: 1; color: #d92a18; -webkit-text-stroke: 5px #fff; paint-order: stroke fill; }
+.dopa-bit { top: 0; line-height: 1; }
+.dopa-up { inset: 26vh 0 auto; text-align: center; font-size: clamp(34px, 9vw, 84px); line-height: 1.2; color: #fff; -webkit-text-stroke: 10px #d92a18; paint-order: stroke fill; animation: dopa-in .35s cubic-bezier(.2, 1.7, .4, 1); }
+@keyframes dopa-in { from { transform: scale(.3); } }
+.dopa-card { position: fixed; z-index: 6; right: 12px; bottom: calc(var(--dopa) + 14px); width: min(320px, 100vw - 24px); display: flex; background: #fff; border: 2px solid var(--ink); animation: dopa-in .35s cubic-bezier(.2, 1.7, .4, 1); }
+.dopa-card a { flex: 1; padding: 9px 12px; text-decoration: none; line-height: 1.4; }
+.dopa-card b { display: block; font: 500 13px/1.4 var(--mono); color: #d92a18; }
+.dopa-card button { flex: none; width: 44px; border: 0; background: transparent; font-size: 22px; }
+@media (max-aspect-ratio: 4/5) { .dopa .names, .dopa .names:lang(en) { font-size: min(17.4vw, (62vh - 165px) / 10.2); } }
+@media (max-width: 600px) { .dopa-rank { display: none; } .dopa-bar { gap: 4px 8px; padding: 0 8px; font-size: 13px; } .dopa-bar button { padding: 0 8px; } }
+@media (max-width: 440px) { .dopa-score small { display: none; } .dopa-combo { min-width: 0; font-size: 16px; } }
+@media (max-width: 360px) { .dopa-combo { visibility: hidden; width: 0; } .dopa-bar { font-size: 12px; } .dopa-bar button { padding: 0 6px; } .dopa-score { font-size: 15px; } }
+@media print { .dopa-panel, .dopa-card, .mode { display: none; } }
